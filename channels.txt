@@ -1,0 +1,9 @@
+# ══════════════════════════════════════════════════════════
+#  Telegram channels to monitor
+#  One username per line — with or without the @ sign
+#  Lines starting with # are ignored (comments)
+# ══════════════════════════════════════════════════════════
+
+akkhbarfori
+eco_ehsan
+

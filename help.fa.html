@@ -1,0 +1,91 @@
+<html><head><style>body {
+   color: black;
+direction: rtl;
+font-family: vazir-matn, iransansx, tahoma;
+}
+</style></head><body><h1 id="-nodebb">📡 راهنمای نصب و راه‌اندازی — گرابر تلگرام → NodeBB</h1>
+<hr>
+<h2 id="-api-">مرحله ۱ — دریافت کلید API تلگرام</h2>
+<p>۱. به آدرس <strong><a href="https://my.telegram.org">https://my.telegram.org</a></strong> بروید و با شماره موبایل خود وارد شوید.
+۲. روی <strong>API Development Tools</strong> کلیک کنید.
+۳. یک نام دلخواه برای اپلیکیشن وارد کنید (مثلاً <code>grabber</code>) و فرم را ثبت کنید.
+۴. مقادیر <strong>App api_id</strong> و <strong>App api_hash</strong> را کپی کنید — در مرحله بعد نیاز دارید.</p>
+<hr>
+<h2 id="-api-nodebb">مرحله ۲ — دریافت کلید API از NodeBB</h2>
+<p>۱. وارد پنل مدیریت NodeBB شوید.
+۲. از منوی سمت چپ به مسیر <strong>Settings → API Access</strong> بروید.
+۳. یک توکن جدید بسازید (یا از توکن موجود استفاده کنید) — آن را کپی کنید.
+۴. شناسه تاپیک مورد نظر را نیز یادداشت کنید (عدد آخر URL تاپیک).</p>
+<hr>
+<h2 id="-">مرحله ۳ — تنظیم فایل‌های پیکربندی</h2>
+<p><strong>فایل <code>config.ini</code></strong> را با ویرایشگر متن باز کنید و مقادیر زیر را پر کنید:</p>
+<table>
+<thead>
+<tr>
+<th>فیلد</th>
+<th>توضیح</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>api_id</code></td>
+<td>عددی که از my.telegram.org گرفتید</td>
+</tr>
+<tr>
+<td><code>api_hash</code></td>
+<td>رشته‌ای که از my.telegram.org گرفتید</td>
+</tr>
+<tr>
+<td><code>phone</code></td>
+<td>شماره موبایل با کد کشور، مثلاً <code>+989123456789</code></td>
+</tr>
+<tr>
+<td><code>url</code></td>
+<td>آدرس کامل NodeBB شما، مثلاً <code>http://1.2.3.4:4567</code></td>
+</tr>
+<tr>
+<td><code>api_key</code></td>
+<td>توکن API که از NodeBB کپی کردید</td>
+</tr>
+<tr>
+<td><code>topic_id</code></td>
+<td>شماره تاپیک در NodeBB</td>
+</tr>
+</tbody>
+</table>
+<p><strong>فایل <code>channels.txt</code></strong> را باز کنید و یوزرنیم کانال‌های تلگرامی که می‌خواهید رصد کنید را وارد کنید، هر کانال در یک خط جداگانه (بدون @):</p>
+<pre><code><span class="hljs-attribute">akkhbarfori
+iranintltv
+vahidheadline</span>
+</code></pre><blockquote>
+<p><strong>توجه:</strong> اگر از پروکسی (v2rayN، Clash و مشابه) استفاده می‌کنید، بخش <code>[proxy]</code> را نیز در <code>config.ini</code> تنظیم کنید.</p>
+</blockquote>
+<hr>
+<h2 id="-">مرحله ۴ — نصب و ورود به تلگرام (فقط یک بار)</h2>
+<p>ترمینال را باز کنید، به پوشه برنامه بروید و دستور زیر را اجرا کنید:</p>
+<pre><code class="lang-bash"><span class="hljs-keyword">python</span> install.<span class="hljs-keyword">py</span>
+</code></pre>
+<p>این اسکریپت:</p>
+<ul>
+<li>تمام پکیج‌های مورد نیاز را نصب می‌کند.</li>
+<li>از شما می‌خواهد وارد تلگرام شوید؛ کدی که به گوشی‌تان می‌رسد را وارد کنید.</li>
+<li>فایل <code>session.session</code> را می‌سازد — این فایل تا زمانی که آن را حذف نکنید یا از تلگرام logout نشوید معتبر است.</li>
+</ul>
+<blockquote>
+<p><strong>مهم:</strong> فایل <code>session.session</code> را هرگز به دیگران ندهید؛ معادل دسترسی کامل به حساب تلگرام شماست.</p>
+</blockquote>
+<hr>
+<h2 id="-">مرحله ۵ — اجرای برنامه</h2>
+<p>پس از موفقیت در نصب و ورود، گرابر را با دستور زیر اجرا کنید:</p>
+<pre><code class="lang-bash"><span class="hljs-keyword">python</span> grabber_nodebb.<span class="hljs-keyword">py</span>
+</code></pre>
+<p>برنامه شروع به رصد کانال‌ها می‌کند و پیام‌های جدید را به‌صورت خودکار به NodeBB ارسال می‌کند.<br>برای توقف برنامه <strong>Ctrl+C</strong> را بفشارید.</p>
+<hr>
+<h2 id="-">نکات مفید</h2>
+<ul>
+<li>لاگ کامل اجرا در فایل <code>grabber.log</code> ذخیره می‌شود.</li>
+<li>آمار مصرف پهنای باند در <code>bandwidth.log</code> نوشته می‌شود.</li>
+<li>برای افزودن یا حذف کانال، فایل <code>channels.txt</code> را ویرایش کنید و برنامه را ریستارت کنید.</li>
+<li>تنظیم <code>auto_join = true</code> در <code>config.ini</code> باعث می‌شود برنامه قبل از خواندن هر کانال عمومی، در صورت عضو نبودن، به آن بپیوندد.</li>
+</ul>
+</body></html>
